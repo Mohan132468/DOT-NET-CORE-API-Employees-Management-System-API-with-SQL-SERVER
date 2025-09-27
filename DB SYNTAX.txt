@@ -1,0 +1,154 @@
+--Create DateBase
+
+CREATE DATABASE EMPLOYMENT_MANAGEMENT_SYSTEM
+
+--DROP TABLE Tb_Employees
+
+--Create Table
+
+CREATE TABLE Tb_Employees
+(
+EmployeeId int Identity (101,1),
+EmployeeName nvarchar(max),
+Department nvarchar(max),
+Salary bigint,
+Email nvarchar(max),
+PhoneNumber bigint,
+Gender nvarchar(max),
+City nvarchar(max),
+State nvarchar(max),
+Country nvarchar(max),
+CreatedAt datetime
+)
+
+--Insert Data
+
+INSERT INTO Tb_Employees 
+VALUES('Mohan','Development',120000,'mohan.p@gmail.com',9361982609,'Male','Namakkal','TamilNadu','India',GETDATE())
+
+
+
+INSERT INTO Tb_Employees 
+VALUES('Sathish','Support',80000,'Sathish@gmail.com',9361989509,'Male','Namakkal','TamilNadu','India',GETDATE())
+
+
+
+
+--Fetch all Data in Select query
+
+SELECT * FROM Tb_Employees
+
+
+
+---Fetch all data by Store Procedure
+
+/*
+EXEC Sp_GetAllData
+*/
+CREATE PROCEDURE Sp_GetAllData
+As
+Begin
+
+SELECT * FROM Tb_Employees
+
+End
+
+
+
+
+--FEATCHING DATA BY ID
+/*
+EXEC Sp_GetSingleData @Id=101
+*/
+
+CREATE PROCEDURE Sp_GetSingleData
+@Id int
+AS
+Begin
+
+SELECT * FROM Tb_Employees WHERE EmployeeId =@Id
+
+End
+
+
+
+--Create New Employee
+
+/*
+EXEC Sp_InsertData @EmployeeName='Kanagavel',@Department='IT',@Salary=100000,
+@Email='Kanagavel@gmail.com',@PhoneNumber=8527419630,@Gender='Male',@City='Salem',
+@State='TamilNadu',@Country='India',@CreatedAt=getdate()
+*/
+
+Alter PROCEDURE Sp_InsertData
+@EmployeeName nvarchar(max),
+@Department nvarchar(max),
+@Salary bigint,
+@Email nvarchar(max),
+@PhoneNumber bigint,
+@Gender nvarchar(max),
+@City nvarchar(max),
+@State nvarchar(max),
+@Country nvarchar(max),
+@CreatedAt datetime
+
+AS
+Begin
+
+INSERT INTO Tb_Employees
+Values(@EmployeeName,@Department,@Salary,@Email,@PhoneNumber,@Gender,@City,@State,@Country,@CreatedAt)
+
+End
+
+
+
+--Update Data by ID
+/*
+EXEC Sp_UpdateData @EmployeeId=103, @EmployeeName='Kanagavel',@Department='Analytics',@Salary=100000,
+@Email='Kanagavel@gmail.com',@PhoneNumber=8527419630,@Gender='Male',@City='Salem',
+@State='TamilNadu',@Country='India',@CreatedAt=Getdate()
+*/
+
+ALTER PROCEDURE Sp_UpdateData
+@EmployeeId int,
+@EmployeeName nvarchar(max),
+@Department nvarchar(max),
+@Salary bigint,
+@Email nvarchar(max),
+@PhoneNumber bigint,
+@Gender nvarchar(max),
+@City nvarchar(max),
+@State nvarchar(max),
+@Country nvarchar(max),
+@CreatedAt datetime
+AS
+Begin
+
+UPDATE Tb_Employees SET EmployeeName=@EmployeeName,Department=@Department,Salary=@Salary,
+Email=@Email,PhoneNumber=@PhoneNumber,Gender=@Gender,City=@City,State=@State,Country=@Country,CreatedAt=@createdAt
+WHERE EmployeeId =@EmployeeId 
+
+End
+
+
+
+
+
+
+
+
+
+--DELETE Data By Id
+
+/*
+EXEC Sp_DeleteData @Id=''
+*/
+
+CREATE PROCEDURE Sp_DeleteData
+@Id int
+AS
+Begin
+
+DELETE FROM Tb_Employees WHERE EmployeeId =@Id
+
+End
